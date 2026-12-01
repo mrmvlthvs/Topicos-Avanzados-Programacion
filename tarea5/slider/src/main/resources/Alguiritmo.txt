@@ -1,0 +1,50 @@
+0. meta():
+    Escribir("Programa grafico que permite desplazar un mensaje en pantalla ");
+    Escribir(" utilizando dos deslizadores.");
+
+I. inicio():
+    Crear ventana principal con titulo "Demostracion de Deslizadores",
+        distribucion BorderLayout con separacion de 5 pixeles, lienzo
+        central de fondo blanco con texto "Welcome to Java", deslizador
+        vertical invertido al este (0 a 10) y deslizador horizontal
+        sin pista al sur (0 a 50);
+    Configurar propiedades de entrada de deslizador horizontal con
+        maximo 50, marcas mayores cada 10, menores cada 1 y etiquetas;
+    Configurar propiedades de entrada de deslizador vertical invertido
+        con maximo 10, marcas mayores cada 10, menores cada 1 y etiquetas;
+
+II. data(): No hay entrada de datos crudos.
+
+III. proceso():
+    Crear objeto oyente de ManejadorDeslizadores pasando esta vista;
+    Registrar oyente de cambio (addChangeListener) en deslizadorHorizontal;
+    Registrar oyente de cambio (addChangeListener) en deslizadorVertical;
+    En el metodo stateChanged(ChangeEvent e) del oyente:
+        Obtener componente origen mediante e.getSource();
+        Si el origen es deslizadorHorizontal entonces
+            Obtener valor actual y maximo de deslizadorHorizontal;
+            Calcular nuevaX = (valor * anchoPanel) / maximo;
+            Asignar nuevaX en panelMensaje;
+        Sino si el origen es deslizadorVertical entonces
+            Obtener valor actual y maximo de deslizadorVertical;
+            Calcular nuevaY = (valor * altoPanel) / maximo;
+            Asignar nuevaY en panelMensaje;
+        Fin Si
+        Llamar a repaint() en panelMensaje para actualizar el dibujo;
+
+IV. resultados():
+    Agregar panel de mensaje al centro, deslizador vertical al este y
+        deslizador horizontal al sur de la ventana principal;
+
+V. navegabilidad():
+    Crear barra de menu superior con menu "Archivo" y opcion "Salir";
+    Registrar oyente de accion en opcion "Salir" para cerrar sistema;
+    Configurar cierre por defecto, ajustar tamano, centrar ventana
+        en pantalla y hacerla visible;
+
+    Instanciar clase PruebaSliderDemo() como prueba;
+        llamar a prueba.inicio();
+        llamar a prueba.datosGraficos();
+        llamar a prueba.transformacionesEventos();
+        llamar a prueba.resultadosSalidas();
+        llamar a prueba.navegabilidad();
