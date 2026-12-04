@@ -1,0 +1,62 @@
+0. goal():
+    Mostrar cuadro de diálogo informativo (AlertType.INFORMATION) con:
+        Título: "Ejemplo de Menu JavaFX"
+        Encabezado: "Meta del Programa"
+        Contenido: "Programa que demuestra el funcionamiento de una barra de
+                    menú (MenuBar) con opciones: Archivo y Editar."
+
+I. inicio():
+    Instanciar objeto vista de la clase VistaMenu;
+    Llamar vista.iniciarComponentes():
+        Crear contenedor raíz vertical VBox con borde azul sólido de 2px y tamaño
+        mínimo de 350x250;
+        Crear contenedor horizontal HBox y barra de menú MenuBar;
+    Llamar vista.configurarEntradas():
+        Crear menús "Archivo" y "Edicion";
+        Crear opciones "Nuevo" y "Abrir" y agregarlas a "Archivo";
+        Crear opciones "Copiar" y "Pegar" y agregarlas a "Edicion";
+        Agregar ambos menús a la barra de menú y ésta al contenedor HBox;
+
+II. data():
+    No hay entrada de datos crudos externos; las entradas provienen de la selección de opciones del menú.
+
+III. transformaciones():
+    Instanciar objeto oyente de la clase ManejadorMenu pasando la referencia de vista;
+    Llamar vista.asignarOyente(oyente) para registrar el manejador en las opciones Nuevo, Abrir, Copiar y Pegar;
+    Cuando el usuario seleccione una opción (evento ActionEvent en ManejadorMenu.handle):
+        Obtener el componente origen mediante evento.getSource();
+        SI origen es igual a itemNuevo ENTONCES
+            Actualizar etiqueta de salida a "Has presionado la opcion Nuevo";
+        SINO SI origen es igual a itemAbrir ENTONCES
+            Actualizar etiqueta de salida a "Has presionado la opcion Abrir";
+        SINO SI origen es igual a itemCopiar ENTONCES
+            Actualizar etiqueta de salida a "Has presionado la opcion Copiar";
+        SINO SI origen es igual a itemPegar ENTONCES
+            Actualizar etiqueta de salida a "Has presionado la opcion Pegar";
+        SINO SI origen es igual a itemSalir ENTONCES
+            Finalizar la aplicación mediante Platform.exit();
+        FIN SI
+
+IV. resultados():
+    Llamar vista.configurarSalidas():
+        Crear etiqueta de salida lblMensaje con texto inicial "Presione cualquier opcion del menu";
+        Agregar el contenedor de menú (cajaMenu) y la etiqueta (lblMensaje) al contenedor raíz (panelRaiz);
+        Crear la escena (Scene) asociada al contenedor raíz;
+        Etiqueta
+        lblMensaje = "Presione cualquier opcion del menu";
+        agregar panelRaiz(cajaMenu);
+        agregar panelRaiz(lblMensaje);
+        escena = panelRaiz;
+
+V.1 navegabilidad(escenario):
+    Llamar vista.configurarNavegabilidad(oyente):
+        Crear opción "Salir", registrar el mismo oyente y agregarla al menú "Archivo";
+    Llamar vista.mostrarVentana(escenario):
+        Asignar la escena al escenario, establecer título "Ejemplo de Menu JavaFX" y desplegar ventana;
+
+V.2 start(escenario):
+    Llamar a goal();
+    Llamar a inicio();
+    Llamar a transformaciones();
+    Llamar a resultados();
+    Llamar a navegabilidad(escenario);
